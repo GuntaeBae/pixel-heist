@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #222034; /* Retro dark blue/purple */
+  font-family: 'Press Start 2P', cursive;
+  color: #fff;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated; /* Vital for scaling up pixel art */
+  cursor: crosshair;
+}
+
+#uiLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Retro Pixel Panels */
+.pixel-panel {
+  pointer-events: auto;
+  background: #323c39;
+  padding: 2.5rem;
+  border: 4px solid #fff;
+  box-shadow: 
+    -4px 0 0 0 #fff,
+    4px 0 0 0 #fff,
+    0 -4px 0 0 #fff,
+    0 4px 0 0 #fff,
+    8px 8px 0 0 #000;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.game-title {
+  font-size: 3rem;
+  line-height: 1.5;
+  color: #5bc0eb;
+  text-shadow: 4px 4px 0px #000;
+  margin-bottom: 20px;
+}
+
+.game-over-title {
+  font-size: 3rem;
+  color: #df2935;
+  text-shadow: 4px 4px 0px #000;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: #9cb380;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.result-score {
+  font-size: 1rem;
+  color: #fff;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+#finalScoreDisplay {
+  color: #f6d167;
+  font-size: 1.5rem;
+}
+
+/* Pixel Buttons */
+.pixel-btn {
+  background: #df2935;
+  color: #fff;
+  border: 4px solid #000;
+  padding: 15px 20px;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: inset -4px -4px 0px rgba(0,0,0,0.5);
+  transition: transform 0.1s;
+  align-self: center;
+}
+
+.pixel-btn:hover {
+  background: #ff3344;
+}
+
+.pixel-btn:active {
+  transform: translateY(4px);
+  box-shadow: inset -2px -2px 0px rgba(0,0,0,0.5);
+}
+
+/* HUD System */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 30px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.pixel-box {
+  display: flex;
+  flex-direction: column;
+  background: #323c39;
+  padding: 10px;
+  border: 4px solid #000;
+}
+
+.score-label, .wave-label {
+  font-size: 0.6rem;
+  color: #9cb380;
+  margin-bottom: 8px;
+}
+
+.score-value, .wave-value {
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.health-container {
+  align-self: center;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pixel-border {
+  width: 300px;
+  height: 24px;
+  background: #000;
+  border: 4px solid #fff;
+  position: relative;
+}
+
+#healthBarFill {
+  width: 100%;
+  height: 100%;
+  background: #5bc0eb;
+  transition: width 0.1s linear;
+}
+
+#healthText {
+  font-size: 0.8rem;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* Character Selection */
+.char-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  max-width: 500px;
+}
+
+.char-card {
+  background: #222034;
+  border: 4px solid #fff;
+  padding: 15px;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.1s;
+  box-shadow: inset -4px -4px 0px rgba(0,0,0,0.5);
+  width: 140px;
+}
+
+.char-card:hover {
+  transform: translateY(-5px);
+  border-color: #f6d167;
+}
+
+.char-card.selected {
+  border-color: #f2a900;
+  box-shadow: 0 0 10px #f2a900, inset -4px -4px 0px rgba(0,0,0,0.5);
+}
+
+.char-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px;
+  border: 4px solid #000;
+}
+
+.char-card h3 {
+  font-size: 0.8rem;
+  color: #f2a900;
+  margin-bottom: 10px;
+}
+
+.char-card p {
+  font-size: 0.6rem;
+  color: #fff;
+  line-height: 1.6;
+}
+
